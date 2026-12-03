@@ -723,13 +723,17 @@ button:focus-visible {
 
 /* NOTITIEKAART */
 
+/* NOTITIES ALS COMPACTE LIJST */
+
 .notitie-kaart {
-    padding: 14px;
+    padding: 9px 12px;
 
-    background: #e5f4fc;
-    border: 2px solid #8bc9e9;
+    background: #f2f9fd;
+    border: 1px solid #c5e3f2;
+    border-radius: 8px;
 
-    box-shadow: 0 3px 10px rgba(53, 143, 190, 0.10);
+    box-shadow: none;
+    margin-bottom: 6px;
 }
 
 .notitie-tekst {
@@ -737,8 +741,8 @@ button:focus-visible {
 
     color: #315b70;
     font-family: "Trebuchet MS", sans-serif;
-    font-size: 15px;
-    line-height: 1.5;
+    font-size: 14px;
+    line-height: 1.4;
 
     white-space: pre-wrap;
     overflow-wrap: anywhere;
