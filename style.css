@@ -695,7 +695,7 @@ button:focus-visible {
 .onderdelen-lijst {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 0;
 }
 
 .lege-sectie-tekst {
@@ -722,30 +722,21 @@ button:focus-visible {
 
 
 /* NOTITIEKAART */
-
-/* NOTITIES ALS COMPACTE LIJST */
+/* NOTITIES ALS LIJSTREGELS */
 
 .notitie-kaart {
-    padding: 9px 12px;
+    width: 100%;
+    box-sizing: border-box;
 
-    background: #f2f9fd;
-    border: 1px solid #c5e3f2;
-    border-radius: 8px;
+    padding: 10px 6px;
+
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #c5e3f2;
+    border-radius: 0;
 
     box-shadow: none;
-    margin-bottom: 6px;
-}
-
-.notitie-tekst {
     margin: 0;
-
-    color: #315b70;
-    font-family: "Trebuchet MS", sans-serif;
-    font-size: 14px;
-    line-height: 1.4;
-
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
 }
 
 
