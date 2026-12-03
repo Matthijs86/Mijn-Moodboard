@@ -1,10 +1,10 @@
 
 /* ======================================
    MIJN MOODBOARD
-   SERVICE WORKER - VERSIE 20
+   SERVICE WORKER - VERSIE 21
    ====================================== */
 
-const CACHE_NAME = "moodboard-v20";
+const CACHE_NAME = "moodboard-v21";
 
 /* BESTANDEN DIE OFFLINE BESCHIKBAAR MOETEN ZIJN */
 
