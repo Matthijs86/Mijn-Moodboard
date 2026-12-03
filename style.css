@@ -932,3 +932,253 @@ textarea.onderdeel-invoer {
     cursor: pointer;
     font-size: 15px;
 }
+
+/* ==========================================
+   NIEUW THEMA - DONKERGROEN, LICHTBLAUW EN PAARS
+   ========================================== */
+
+:root {
+    --pagina-licht: #244b3a;
+    --pagina-midden: #183d30;
+    --paneel: #dceffa;
+
+    --blauw: #69bce5;
+    --blauw-donker: #174a70;
+
+    --paars: #a48ae8;
+    --paars-donker: #8062ca;
+
+    --tekst: #8062ca;
+    --tekst-licht: #8062ca;
+
+    --rand: #174a70;
+
+    --schaduw:
+        0 0 10px rgba(70, 160, 220, 0.18),
+        0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* ACHTERGROND */
+
+html,
+body {
+    background: #244b3a;
+}
+
+body {
+    color: #8062ca;
+    background:
+        linear-gradient(
+            145deg,
+            #244b3a,
+            #183d30
+        );
+}
+
+.app-container {
+    background: transparent;
+}
+
+/* ALGEMENE BLOKKEN */
+
+.app-header,
+.categorie-kaart,
+.moodboard-sectie {
+    background: #dceffa;
+    border: 2px solid #174a70;
+    box-shadow:
+        0 0 10px rgba(70, 160, 220, 0.28),
+        0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+/* TEKST EN KOPJES */
+
+.app-header h1,
+.pagina-titel h2,
+.moodboard-header h2,
+.moodboard-sectie h3 {
+    color: #8062ca;
+}
+
+.app-header p,
+.pagina-titel p,
+.app-footer {
+    color: #8062ca;
+}
+
+/* CATEGORIEËN */
+
+.categorie-kaart {
+    color: #8062ca;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.categorie-kaart:active {
+    transform: scale(0.97);
+    border-color: #358fbe;
+    box-shadow: 0 0 14px rgba(105, 188, 229, 0.45);
+}
+
+/* KNOP NIEUWE CATEGORIE */
+
+.knop-categorie-toevoegen {
+    background: #dceffa;
+    border: 2px dashed #174a70;
+    color: #8062ca;
+    box-shadow: var(--schaduw);
+}
+
+/* TERUGKNOP */
+
+.knop-terug {
+    background: #dceffa;
+    border: 2px solid #174a70;
+    color: #8062ca;
+    box-shadow: var(--schaduw);
+}
+
+/* MOODBOARD WERKBALK */
+
+.moodboard-werkbalk button {
+    background: #dceffa;
+    border: 2px solid #174a70;
+    color: #8062ca;
+    box-shadow: var(--schaduw);
+}
+
+.moodboard-werkbalk button:active,
+.knop-terug:active,
+.knop-categorie-toevoegen:active {
+    transform: scale(0.97);
+}
+
+/* MOODBOARD WERKVLAK */
+
+.moodboard-werkvlak {
+    background: #244b3a;
+    border: 2px solid #174a70;
+    box-shadow: 0 0 12px rgba(70, 160, 220, 0.22);
+}
+
+/* AFZONDERLIJKE SECTIES */
+
+.moodboard-sectie {
+    background: #dceffa;
+    border-radius: 16px;
+}
+
+.moodboard-sectie h3 {
+    color: #8062ca;
+}
+
+/* FOTO'S */
+
+.foto-thumbnail {
+    background: #dceffa;
+    border: 2px solid #174a70;
+    box-shadow: 0 0 8px rgba(70, 160, 220, 0.25);
+}
+
+/* NOTITIES */
+
+.notitie-kaart {
+    border-bottom: 1px solid #174a70;
+}
+
+.notitie-tekst {
+    color: #8062ca;
+}
+
+/* WEBLINKS */
+
+.link-kaart {
+    background: #dceffa;
+    border: 2px solid #174a70;
+    box-shadow: 0 0 9px rgba(70, 160, 220, 0.22);
+}
+
+.link-titel {
+    color: #8062ca;
+}
+
+.link-kaart a {
+    color: #174a70;
+}
+
+/* BEWERK- EN VERWIJDERKNOPPEN */
+
+.kaart-knoppen button {
+    background: #dceffa;
+    border: 1px solid #174a70;
+    color: #8062ca;
+    box-shadow: 0 0 6px rgba(70, 160, 220, 0.16);
+}
+
+.onderdeel-verwijderen {
+    background: #fce9ed;
+    color: #c65b72;
+    border: none;
+}
+
+/* INVOERVELDEN */
+
+.onderdeel-invoer {
+    background: #f5faff;
+    border: 2px solid #174a70;
+    color: #8062ca;
+    box-shadow: 0 0 7px rgba(70, 160, 220, 0.18);
+}
+
+.onderdeel-invoer:focus {
+    outline: none;
+    border-color: #358fbe;
+    box-shadow: 0 0 11px rgba(105, 188, 229, 0.4);
+}
+
+/* BIJSNIJDEN */
+
+.bijsnijden-paneel {
+    background: #dceffa;
+    border: 2px solid #174a70;
+    box-shadow: 0 0 14px rgba(70, 160, 220, 0.3);
+}
+
+.bijsnijden-paneel h2 {
+    color: #8062ca;
+}
+
+.bijsnijden-knoppen button {
+    background: #174a70;
+    color: #ffffff;
+    border: 1px solid #358fbe;
+    box-shadow: 0 0 8px rgba(70, 160, 220, 0.25);
+}
+
+/* FOCUS EN BEDIENING */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #a48ae8;
+    outline-offset: 3px;
+}
+
+/* KLEINE TELEFOONS */
+
+@media (max-width: 360px) {
+    .app-header {
+        padding: 22px 12px;
+    }
+
+    .moodboard-werkvlak {
+        padding: 10px;
+    }
+
+    .moodboard-sectie {
+        padding: 11px;
+    }
+}
