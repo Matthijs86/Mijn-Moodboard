@@ -77,6 +77,8 @@ let categorieen = [];
 
 let actieveCategorie = null;
 
+let gedeeldeLink = null;
+
 let database = null;
 
 let actieveAfbeeldingUrls = [];
@@ -429,6 +431,43 @@ async function moodboardOpenen(categorie) {
 
     actieveCategorie = categorie.naam;
 
+    // GEDEELDE LINK OPSLAAN
+    if (gedeeldeLink) {
+
+        const onderdeel = {
+
+            id: nieuwID(),
+
+            categorie: actieveCategorie,
+
+            type: "link",
+
+            titel: gedeeldeLink.titel,
+
+            url: gedeeldeLink.url,
+
+            aangemaakt: Date.now()
+
+        };
+
+        try {
+
+            await onderdeelOpslaan(onderdeel);
+
+            gedeeldeLink = null;
+
+            alert("De weblink is toegevoegd aan " + actieveCategorie + "!");
+
+        } catch (fout) {
+
+            console.error(fout);
+
+            alert("De gedeelde weblink kon niet worden opgeslagen.");
+
+        }
+
+    }
+
     moodboardTitel.textContent = categorie.naam;
 
     startpagina.classList.add("verborgen");
@@ -438,6 +477,9 @@ async function moodboardOpenen(categorie) {
     await moodboardWeergeven();
 
 }
+
+
+
 
 
 /* ======================================
@@ -1862,6 +1904,52 @@ linkToevoegen.addEventListener("click", async () => {
 async function appStarten() {
 
     try {
+
+        // GEDEELDE LINK ONTVANGEN
+
+const parameters = new URLSearchParams(window.location.search);
+
+const ontvangenUrl =
+    parameters.get("url") || parameters.get("text");
+
+if (ontvangenUrl) {
+
+    let urlTekst = ontvangenUrl.trim();
+
+    // Haal de URL uit eventuele aanvullende tekst
+    const gevondenUrl = urlTekst.match(/https?:\/\/[^\s]+/i);
+
+    if (gevondenUrl) {
+        urlTekst = gevondenUrl[0];
+    }
+
+    try {
+
+        const url = new URL(
+            urlTekst.startsWith("http")
+                ? urlTekst
+                : "https://" + urlTekst
+        );
+
+        if (
+            url.protocol === "https:" ||
+            url.protocol === "http:"
+        ) {
+
+            gedeeldeLink = {
+                url: url.href,
+                titel: parameters.get("title") || "🔗 Interessante website"
+            };
+
+        }
+
+    } catch (fout) {
+
+        console.error("Gedeelde link is ongeldig:", fout);
+
+    }
+
+}
 
         if (!("indexedDB" in window)) {
 
