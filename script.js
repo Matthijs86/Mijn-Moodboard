@@ -1390,7 +1390,6 @@ bijsnijdenCanvas.addEventListener("pointerdown", (event) => {
 
     const selectie = bijsnijdenSelectie;
 
-    const marge = Math.max(20, bijsnijdenCanvas.width / 50);
 
     const hoeken = [
 
@@ -1408,14 +1407,14 @@ bijsnijdenCanvas.addEventListener("pointerdown", (event) => {
 
     ];
 
-    const hoek = hoeken.find((punt) => {
+   const hoek = hoeken.find((punt) => {
 
-        return Math.hypot(
-            x - punt.x,
-            y - punt.y
-        ) < marge;
+    return Math.hypot(
+        (x - punt.x) / schaalX,
+        (y - punt.y) / schaalY
+    ) < 32;
 
-    });
+});
 
     if (hoek) {
 
