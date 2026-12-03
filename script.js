@@ -1831,19 +1831,38 @@ linkToevoegen.addEventListener("click", async () => {
         return;
     }
 
-    const url = prompt(
+    const invoer = prompt(
         "Plak hier de link naar de website of webshop:"
     );
 
-    if (!url || !url.trim()) {
+    if (!invoer || !invoer.trim()) {
         return;
+    }
+
+    // Zoek de website-link in de gekopieerde tekst
+    let urlTekst = invoer.trim();
+
+    const gevondenUrl = urlTekst.match(
+        /(?:https?:\/\/|www\.)[^\s]+/i
+    );
+
+    if (gevondenUrl) {
+        urlTekst = gevondenUrl[0];
+    }
+
+    // Verwijder leestekens achter de link
+    urlTekst = urlTekst.replace(/[),.;!?]+$/, "");
+
+    // Voeg https:// toe als dat ontbreekt
+    if (!/^https?:\/\//i.test(urlTekst)) {
+        urlTekst = "https://" + urlTekst;
     }
 
     let veiligeUrl;
 
     try {
 
-        veiligeUrl = new URL(url.trim());
+        veiligeUrl = new URL(urlTekst);
 
     } catch (fout) {
 
@@ -1895,6 +1914,7 @@ linkToevoegen.addEventListener("click", async () => {
     }
 
 });
+
 
 
 /* ======================================
