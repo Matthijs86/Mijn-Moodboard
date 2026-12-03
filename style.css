@@ -903,3 +903,32 @@ textarea.onderdeel-invoer {
     }
 
 }
+/* NOTITIE REGEL MET ACTIES */
+
+.notitie-regel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+}
+
+.notitie-regel .notitie-tekst {
+    flex: 1;
+    min-width: 0;
+}
+
+.notitie-acties {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.notitie-acties button {
+    padding: 3px 6px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 15px;
+}
