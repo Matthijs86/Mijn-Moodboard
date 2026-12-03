@@ -550,3 +550,347 @@ button:focus-visible {
     cursor: pointer;
 }
 
+/* ==========================================
+   NIEUWE MOODBOARD INDELING
+   Foto's, notities en weblinks apart
+   ========================================== */
+
+/* HOOFDWERKVLAK */
+
+.moodboard-werkvlak {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    min-height: 0;
+    height: auto;
+    overflow: visible;
+
+    padding: 14px;
+
+    background: #f8fcff;
+    border-radius: 18px;
+}
+
+
+/* AFZONDERLIJKE SECTIES */
+
+.moodboard-sectie {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 15px;
+
+    background: #ffffff;
+    border: 2px solid #d5eaf7;
+    border-radius: 18px;
+
+    box-shadow: 0 3px 12px rgba(53, 143, 190, 0.09);
+}
+
+.moodboard-sectie h3 {
+    margin: 0 0 14px 0;
+
+    color: #358fbe;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   FOTO'S
+   ========================================== */
+
+.foto-raster {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.foto-thumbnail {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    padding: 0;
+    overflow: hidden;
+
+    border: 2px solid #d5eaf7;
+    border-radius: 13px;
+
+    background: #e2f2fa;
+
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.foto-thumbnail img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* ==========================================
+   GROTE FOTO WEERGAVE
+   ========================================== */
+
+.foto-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: rgba(20, 30, 40, 0.94);
+
+    touch-action: manipulation;
+}
+
+.foto-viewer img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 88vh;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+}
+
+.foto-viewer-sluiten {
+    position: absolute;
+    top: max(20px, env(safe-area-inset-top));
+    right: 20px;
+
+    width: 46px;
+    height: 46px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #ffffff;
+    color: #358fbe;
+
+    font-size: 30px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   NOTITIES EN WEBLINKS
+   ========================================== */
+
+.onderdelen-lijst {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lege-sectie-tekst {
+    margin: 0;
+
+    padding: 12px;
+
+    color: #7b98a9;
+    font-size: 14px;
+}
+
+
+/* ALGEMENE KAART */
+
+.moodboard-kaart {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    border-radius: 14px;
+}
+
+
+/* NOTITIEKAART */
+
+.notitie-kaart {
+    padding: 14px;
+
+    background: #e5f4fc;
+    border: 2px solid #8bc9e9;
+
+    box-shadow: 0 3px 10px rgba(53, 143, 190, 0.10);
+}
+
+.notitie-tekst {
+    margin: 0;
+
+    color: #315b70;
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* WEBLINKKAART */
+
+.link-kaart {
+    padding: 14px;
+
+    background: #f1edfc;
+    border: 2px solid #b9a5eb;
+
+    box-shadow: 0 3px 10px rgba(128, 98, 202, 0.10);
+}
+
+.link-titel {
+    margin: 0 0 8px 0;
+
+    color: #8062ca;
+    font-size: 16px;
+    font-weight: bold;
+
+    overflow-wrap: anywhere;
+}
+
+.link-kaart a {
+    display: block;
+
+    color: #358fbe;
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+
+/* ==========================================
+   BEWERKEN EN VERWIJDEREN
+   ========================================== */
+
+.kaart-knoppen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 12px;
+}
+
+.kaart-knoppen button {
+    min-height: 40px;
+
+    padding: 8px 13px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #e2f2fa;
+    color: #358fbe;
+
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.kaart-knoppen button:active {
+    transform: scale(0.97);
+}
+
+.onderdeel-verwijderen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 36px;
+    min-height: 36px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #fce9ed;
+    color: #c65b72;
+
+    font-size: 23px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+/* Verwijderknop bij foto's */
+
+.foto-thumbnail + .onderdeel-verwijderen {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+
+    min-width: 30px;
+    min-height: 30px;
+
+    background: rgba(255, 255, 255, 0.95);
+}
+
+
+/* INVOERVELDEN BIJ BEWERKEN */
+
+.onderdeel-invoer {
+    display: block;
+
+    width: 100%;
+    min-height: 44px;
+
+    margin: 0 0 10px 0;
+    padding: 11px;
+
+    box-sizing: border-box;
+
+    border: 2px solid #8bc9e9;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #315b70;
+
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 15px;
+}
+
+textarea.onderdeel-invoer {
+    min-height: 110px;
+    resize: vertical;
+}
+
+
+/* KLEINERE TELEFOONS */
+
+@media (max-width: 360px) {
+
+    .foto-raster {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .moodboard-werkvlak {
+        padding: 8px;
+    }
+
+    .moodboard-sectie {
+        padding: 11px;
+    }
+
+}
