@@ -257,6 +257,164 @@ function bestandNaarDataUrl(bestand) {
 
 }
 
+// DATA-URL OMZETTEN NAAR BESTAND
+
+function dataUrlNaarBlob(dataUrl) {
+
+    const delen = dataUrl.split(",");
+
+    const mimeMatch = delen[0].match(/data:(.*?);base64/);
+
+    const mimeType = mimeMatch
+        ? mimeMatch[1]
+        : "application/octet-stream";
+
+    const binary = atob(delen[1]);
+
+    const bytes = new Uint8Array(binary.length);
+
+    for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+    }
+
+    return new Blob(
+        [bytes],
+        { type: mimeType }
+    );
+
+}
+
+// BACK-UP TERUGZETTEN
+
+async function backupTerugzetten(bestand) {
+
+    try {
+
+        const inhoud = await bestand.text();
+
+        const backup = JSON.parse(inhoud);
+
+        // CONTROLEREN OF DE BACK-UP GELDIG IS
+
+        if (
+            !backup ||
+            backup.versie !== 1 ||
+            !Array.isArray(backup.categorieen) ||
+            !Array.isArray(backup.onderdelen)
+        ) {
+            alert("Dit is geen geldige Mijn Moodboard-back-up.");
+            return;
+        }
+
+        // CONTROLEREN OF DE CATEGORIEËN GELDIG ZIJN
+
+        const categorieenGeldig = backup.categorieen.every(
+            categorie =>
+                categorie &&
+                typeof categorie.naam === "string" &&
+                categorie.naam.trim() !== ""
+        );
+
+        if (!categorieenGeldig) {
+            alert("De categorieën in deze back-up zijn niet geldig.");
+            return;
+        }
+
+        // CONTROLEREN OF DE ONDERDELEN GELDIG ZIJN
+
+        const onderdelenGeldig = backup.onderdelen.every(
+            onderdeel =>
+                onderdeel &&
+                onderdeel.id !== undefined &&
+                typeof onderdeel.categorie === "string" &&
+                typeof onderdeel.type === "string"
+        );
+
+        if (!onderdelenGeldig) {
+            alert("De onderdelen in deze back-up zijn niet geldig.");
+            return;
+        }
+
+        // BEVESTIGEN VOORDAT HUIDIGE GEGEVENS WORDEN VERVANGEN
+
+        const bevestiging = confirm(
+            "Deze back-up vervangt je volledige huidige moodboard, inclusief alle categorieën, foto's, notities en weblinks. Weet je het zeker?"
+        );
+
+        if (!bevestiging) {
+            return;
+        }
+
+        const nieuweOnderdelen = [];
+
+        for (const onderdeel of backup.onderdelen) {
+
+            const kopie = { ...onderdeel };
+
+            if (
+                typeof kopie.bestand === "string" &&
+                kopie.bestand.startsWith("data:")
+            ) {
+                kopie.bestand = dataUrlNaarBlob(
+                    kopie.bestand
+                );
+            }
+
+            nieuweOnderdelen.push(kopie);
+
+        }
+
+        // HUIDIGE ONDERDELEN VERVANGEN
+
+        await new Promise((resolve, reject) => {
+
+            const transactie = database.transaction(
+                "onderdelen",
+                "readwrite"
+            );
+
+            const opslag = transactie.objectStore("onderdelen");
+
+            opslag.clear();
+
+            for (const onderdeel of nieuweOnderdelen) {
+                opslag.put(onderdeel);
+            }
+
+            transactie.oncomplete = () => resolve();
+
+            transactie.onerror = () => {
+                reject(transactie.error);
+            };
+
+            transactie.onabort = () => {
+                reject(transactie.error);
+            };
+
+        });
+
+        // CATEGORIEËN VERVANGEN
+
+        categorieen = backup.categorieen;
+
+        categorieenOpslaan();
+
+        categorieenWeergeven();
+
+        alert("Je back-up is succesvol teruggezet! ❤️");
+
+    } catch (fout) {
+
+        console.error(fout);
+
+        alert(
+            "Het terugzetten is niet gelukt. Je huidige moodboard is niet bewust vervangen."
+        );
+
+    }
+
+}
+
 // BACK-UP DOWNLOADEN
 
 async function backupDownloaden() {
@@ -528,6 +686,35 @@ const backupDownloadKnop = document.getElementById(
 
 backupDownloadKnop.addEventListener("click", backupDownloaden);
 
+// BACK-UP UPLOADKNOP
+
+const backupUploadKnop = document.getElementById(
+    "backupUploaden"
+);
+
+const backupBestand = document.getElementById(
+    "backupBestand"
+);
+
+backupUploadKnop.addEventListener("click", () => {
+    backupBestand.click();
+});
+
+// GEKOZEN BACK-UP VERWERKEN
+
+backupBestand.addEventListener("change", async () => {
+
+    const bestand = backupBestand.files[0];
+
+    if (!bestand) {
+        return;
+    }
+
+    await backupTerugzetten(bestand);
+
+    backupBestand.value = "";
+
+});
 /* ======================================
    12. OUDE AFBEELDING-URLS OPRUIMEN
    ====================================== */
