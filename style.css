@@ -89,55 +89,144 @@ button:focus-visible {
 
 
 
+
 /* ======================================
-   HEADER - MIJN MOODBOARD
+   HEADER - NEON & GLITTER
    ====================================== */
 
 .app-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
     text-align: center;
 
-    padding: 36px 18px 30px;
-
+    padding: 38px 18px 32px;
     margin-bottom: 20px;
 
     background: linear-gradient(
         135deg,
-        #e2f2fa 0%,
-        #e8e1fa 100%
+        #172b50,
+        #30205d,
+        #172b50
     );
 
     border: 2px solid #a48ae8;
-
     border-radius: 24px;
 
     box-shadow:
-        0 4px 16px rgba(105, 188, 229, 0.22),
-        0 4px 16px rgba(164, 138, 232, 0.20);
+        0 0 8px #69bce5,
+        0 0 18px #69bce5,
+        0 0 30px rgba(105, 188, 229, 0.8),
+        0 0 45px rgba(164, 138, 232, 0.7),
+        inset 0 0 18px rgba(164, 138, 232, 0.35);
+
+    animation: headerNeonGlow 3s ease-in-out infinite alternate;
 }
 
+/* GLITTER EN STERRETJES */
+.app-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, #ffffff 1.5px, transparent 2px),
+        radial-gradient(circle, #69eaff 1px, transparent 2px),
+        radial-gradient(circle, #e8a5ff 1.5px, transparent 2px),
+        radial-gradient(circle, #ffffff 1px, transparent 2px);
+
+    background-size:
+        47px 43px,
+        63px 57px,
+        79px 69px,
+        91px 83px;
+
+    background-position:
+        5px 8px,
+        20px 25px,
+        40px 10px,
+        12px 50px;
+
+    opacity: 0.65;
+
+    animation: glitterSparkle 4s ease-in-out infinite alternate;
+}
+
+/* TITEL */
 .app-header h1 {
+    position: relative;
+    z-index: 1;
+
     margin: 0;
 
-    color: #8062ca;
+    color: #ffffff;
 
-    font-size: 30px;
-
-    font-weight: 800;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 1px;
 
     text-shadow:
-        0 2px 10px rgba(164, 138, 232, 0.25);
+        0 0 5px #ffffff,
+        0 0 10px #69eaff,
+        0 0 20px #69bce5,
+        0 0 35px #358fbe,
+        0 0 50px #a48ae8,
+        0 0 70px #a48ae8;
 }
 
+/* SUBTITEL */
 .app-header p {
-    margin: 12px 0 0;
+    position: relative;
+    z-index: 1;
 
-    color: #358fbe;
+    margin: 14px 0 0;
+
+    color: #f5eaff;
 
     font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
 
-    font-weight: 600;
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 12px #d69cff,
+        0 0 22px #a48ae8,
+        0 0 35px #8062ca;
+}
 
-    letter-spacing: 0.3px;
+/* NEONRAND LICHTPULS */
+@keyframes headerNeonGlow {
+    from {
+        box-shadow:
+            0 0 8px #69bce5,
+            0 0 18px #69bce5,
+            0 0 30px rgba(105, 188, 229, 0.7),
+            0 0 40px rgba(164, 138, 232, 0.5),
+            inset 0 0 18px rgba(164, 138, 232, 0.3);
+    }
+
+    to {
+        box-shadow:
+            0 0 12px #ffffff,
+            0 0 25px #69eaff,
+            0 0 42px #69bce5,
+            0 0 60px #a48ae8,
+            inset 0 0 25px rgba(164, 138, 232, 0.5);
+    }
+}
+
+/* GLITTER FONKELING */
+@keyframes glitterSparkle {
+    from {
+        opacity: 0.35;
+    }
+
+    to {
+        opacity: 0.9;
+    }
 }
 
 /* ======================================
