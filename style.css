@@ -87,12 +87,9 @@ button:focus-visible {
         calc(20px + env(safe-area-inset-bottom, 0px));
 }
 
-
-
-
-/* ======================================
-   HEADER - NEON & GLITTER
-   ====================================== */
+/* ==========================================
+   MIJN MOODBOARD - SPECTACULAIRE NEON HEADER
+   ========================================== */
 
 .app-header {
     position: relative;
@@ -101,131 +98,162 @@ button:focus-visible {
 
     text-align: center;
 
-    padding: 38px 18px 32px;
-    margin-bottom: 20px;
+    padding: 42px 18px 36px;
+    margin: 12px 0 28px;
 
-    background: linear-gradient(
-        135deg,
-        #172b50,
-        #30205d,
-        #172b50
-    );
+    border: 4px solid transparent;
+    border-radius: 25px;
 
-    border: 2px solid #a48ae8;
-    border-radius: 24px;
+    background:
+        linear-gradient(135deg, #100e2d, #241044, #101c3c) padding-box,
+        linear-gradient(
+            120deg,
+            #00eaff,
+            #a000ff,
+            #ff00bd,
+            #ff4bd8,
+            #00eaff
+        ) border-box;
 
     box-shadow:
-        0 0 8px #69bce5,
-        0 0 18px #69bce5,
-        0 0 30px rgba(105, 188, 229, 0.8),
-        0 0 45px rgba(164, 138, 232, 0.7),
-        inset 0 0 18px rgba(164, 138, 232, 0.35);
+        0 0 8px #00eaff,
+        0 0 18px #00eaff,
+        0 0 30px #a000ff,
+        0 0 50px rgba(255, 0, 189, 0.8),
+        inset 0 0 25px rgba(164, 138, 232, 0.35);
 
-    animation: headerNeonGlow 3s ease-in-out infinite alternate;
+    animation: neonPulse 2.5s ease-in-out infinite alternate;
 }
 
-/* GLITTER EN STERRETJES */
-.app-header::after {
+/* KLEURRIJKE LICHTGLOED */
+.app-header::before {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: -50%;
     z-index: 0;
     pointer-events: none;
 
-    background-image:
-        radial-gradient(circle, #ffffff 1.5px, transparent 2px),
-        radial-gradient(circle, #69eaff 1px, transparent 2px),
-        radial-gradient(circle, #e8a5ff 1.5px, transparent 2px),
-        radial-gradient(circle, #ffffff 1px, transparent 2px);
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(0, 234, 255, 0.25) 60deg,
+        transparent 110deg,
+        rgba(255, 0, 189, 0.3) 190deg,
+        transparent 250deg,
+        rgba(164, 138, 232, 0.3) 310deg,
+        transparent 360deg
+    );
 
-    background-size:
-        47px 43px,
-        63px 57px,
-        79px 69px,
-        91px 83px;
-
-    background-position:
-        5px 8px,
-        20px 25px,
-        40px 10px,
-        12px 50px;
-
-    opacity: 0.65;
-
-    animation: glitterSparkle 4s ease-in-out infinite alternate;
+    animation: neonDraai 12s linear infinite;
 }
 
-/* TITEL */
+/* GLITTER EN FONKELENDE STERRETJES */
+.app-header::after {
+    content: "✦     ✧       ✨       ✧     ✦";
+    position: absolute;
+    inset: 12px 0 0;
+    z-index: 1;
+    pointer-events: none;
+
+    color: #ffffff;
+    font-size: 19px;
+    letter-spacing: 8px;
+
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 12px #00eaff,
+        0 0 20px #ff00bd;
+
+    opacity: 0.85;
+
+    animation: glitterBlink 1.8s ease-in-out infinite alternate;
+}
+
+/* TITEL - NEONLETTERS */
 .app-header h1 {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 
     margin: 0;
 
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+
     color: #ffffff;
 
-    font-size: 32px;
-    font-weight: 900;
+    text-shadow:
+        0 0 3px #ffffff,
+        0 0 8px #ffffff,
+        0 0 15px #00eaff,
+        0 0 25px #00c8ff,
+        0 0 40px #a000ff,
+        0 0 60px #ff00bd,
+        0 0 85px #ff00bd;
+}
+
+/* SUBTITEL - ROZE EN PAARS NEON */
+.app-header p {
+    position: relative;
+    z-index: 2;
+
+    margin: 18px 0 0;
+
+    color: #ffeaff;
+
+    font-size: 17px;
+    font-weight: 800;
     letter-spacing: 1px;
 
     text-shadow:
         0 0 5px #ffffff,
-        0 0 10px #69eaff,
-        0 0 20px #69bce5,
-        0 0 35px #358fbe,
-        0 0 50px #a48ae8,
-        0 0 70px #a48ae8;
+        0 0 12px #ff75e5,
+        0 0 22px #ff00bd,
+        0 0 35px #a000ff;
 }
 
-/* SUBTITEL */
-.app-header p {
-    position: relative;
-    z-index: 1;
-
-    margin: 14px 0 0;
-
-    color: #f5eaff;
-
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-
-    text-shadow:
-        0 0 5px #ffffff,
-        0 0 12px #d69cff,
-        0 0 22px #a48ae8,
-        0 0 35px #8062ca;
-}
-
-/* NEONRAND LICHTPULS */
-@keyframes headerNeonGlow {
+/* PULSERENDE NEONRAND */
+@keyframes neonPulse {
     from {
         box-shadow:
-            0 0 8px #69bce5,
-            0 0 18px #69bce5,
-            0 0 30px rgba(105, 188, 229, 0.7),
-            0 0 40px rgba(164, 138, 232, 0.5),
-            inset 0 0 18px rgba(164, 138, 232, 0.3);
+            0 0 8px #00eaff,
+            0 0 18px #00eaff,
+            0 0 30px #a000ff,
+            0 0 45px rgba(255, 0, 189, 0.6),
+            inset 0 0 20px rgba(164, 138, 232, 0.3);
     }
 
     to {
         box-shadow:
-            0 0 12px #ffffff,
-            0 0 25px #69eaff,
-            0 0 42px #69bce5,
-            0 0 60px #a48ae8,
-            inset 0 0 25px rgba(164, 138, 232, 0.5);
+            0 0 14px #ffffff,
+            0 0 28px #00eaff,
+            0 0 45px #a000ff,
+            0 0 65px #ff00bd,
+            inset 0 0 35px rgba(255, 0, 189, 0.35);
     }
 }
 
-/* GLITTER FONKELING */
-@keyframes glitterSparkle {
+/* DRAAIENDE LICHTGLOED */
+@keyframes neonDraai {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* FONKELENDE STERRETJES */
+@keyframes glitterBlink {
     from {
         opacity: 0.35;
+        transform: scale(0.95);
     }
 
     to {
-        opacity: 0.9;
+        opacity: 1;
+        transform: scale(1.05);
     }
 }
 
