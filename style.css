@@ -1182,6 +1182,4 @@ textarea:focus-visible {
         padding: 11px;
     }
 }
-[hidden] {
-    display: none !important;
-}
+
