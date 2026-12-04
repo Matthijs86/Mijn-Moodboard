@@ -31,6 +31,18 @@ const terugNaarStart =
 const moodboardWerkvlak =
     document.getElementById("moodboardWerkvlak");
 
+const prullenbakPagina =
+    document.getElementById("prullenbakPagina");
+
+const prullenbakWerkvlak =
+    document.getElementById("prullenbakWerkvlak");
+
+const prullenbakOpenen =
+    document.getElementById("prullenbakOpenen");
+
+const terugNaarPrullenbak =
+    document.getElementById("terugNaarPrullenbak");
+
 const afbeeldingToevoegen =
     document.getElementById("afbeeldingToevoegen");
 
@@ -230,6 +242,219 @@ function alleOnderdelenOphalen() {
         aanvraag.onerror = () => {
             reject(aanvraag.error);
         };
+
+    });
+
+}
+
+// VERWIJDERDE ONDERDELEN OPHALEN
+
+async function verwijderdeOnderdelenOphalen() {
+
+    const onderdelen = await alleOnderdelenOphalen();
+
+    return onderdelen.filter(
+        onderdeel => onderdeel.verwijderd === true
+    );
+
+}
+
+// PRULLENBAK WEERGEVEN
+
+async function prullenbakWeergeven() {
+
+    prullenbakWerkvlak.innerHTML = "";
+
+    try {
+
+        const onderdelen = await verwijderdeOnderdelenOphalen();
+
+        onderdelen.sort(
+            (a, b) => b.verwijderdOp - a.verwijderdOp
+        );
+
+        if (onderdelen.length === 0) {
+
+            const leeg = document.createElement("p");
+
+            leeg.className = "lege-sectie-tekst";
+            leeg.textContent = "Je prullenbak is leeg. ❤️";
+
+            prullenbakWerkvlak.appendChild(leeg);
+
+            return;
+
+        }
+
+        onderdelen.forEach(onderdeel => {
+
+            const kaart = document.createElement("div");
+
+            kaart.className = "prullenbak-onderdeel";
+
+            const titel = document.createElement("h3");
+
+            if (onderdeel.type === "afbeelding") {
+                titel.textContent = "📸 Verwijderde foto";
+            } else if (onderdeel.type === "notitie") {
+                titel.textContent = "📝 Verwijderde notitie";
+            } else if (onderdeel.type === "link") {
+                titel.textContent = "🔗 Verwijderde weblink";
+            }
+
+            kaart.appendChild(titel);
+
+            const categorie = document.createElement("p");
+
+            categorie.textContent =
+                "Oorspronkelijke categorie: " + onderdeel.categorie;
+
+            kaart.appendChild(categorie);
+
+            if (onderdeel.type === "notitie") {
+
+                const tekst = document.createElement("p");
+
+                tekst.textContent = onderdeel.tekst;
+
+                kaart.appendChild(tekst);
+
+            }
+
+            if (onderdeel.type === "link") {
+
+                const linkTitel = document.createElement("p");
+
+                linkTitel.textContent = onderdeel.titel;
+
+                kaart.appendChild(linkTitel);
+
+            }
+
+            const knoppen = document.createElement("div");
+
+            knoppen.className = "prullenbak-knoppen";
+
+            const terugzetten = document.createElement("button");
+
+            terugzetten.type = "button";
+            terugzetten.textContent = "↩️ Terugzetten";
+
+            terugzetten.addEventListener("click", async () => {
+
+                await onderdeelTerugzetten(onderdeel.id);
+
+                await prullenbakWeergeven();
+
+            });
+
+            const definitiefVerwijderen =
+                document.createElement("button");
+
+            definitiefVerwijderen.type = "button";
+            definitiefVerwijderen.textContent = "🗑️ Definitief verwijderen";
+
+            definitiefVerwijderen.addEventListener("click", async () => {
+
+                const bevestiging = confirm(
+                    "Weet je zeker dat je dit onderdeel definitief wilt verwijderen?"
+                );
+
+                if (!bevestiging) {
+                    return;
+                }
+
+                await onderdeelDefinitiefVerwijderen(onderdeel.id);
+
+                await prullenbakWeergeven();
+
+            });
+
+            knoppen.appendChild(terugzetten);
+            knoppen.appendChild(definitiefVerwijderen);
+
+            kaart.appendChild(knoppen);
+
+            prullenbakWerkvlak.appendChild(kaart);
+
+        });
+
+    } catch (fout) {
+
+        console.error("Prullenbak kon niet worden geladen:", fout);
+
+        alert("De prullenbak kon niet worden geladen.");
+
+    }
+
+}
+
+// ONDERDEEL TERUGZETTEN UIT DE PRULLENBAK
+
+function onderdeelTerugzetten(id) {
+
+    return new Promise((resolve, reject) => {
+
+        const transactie = database.transaction(
+            "onderdelen",
+            "readwrite"
+        );
+
+        const opslag = transactie.objectStore("onderdelen");
+
+        const aanvraag = opslag.get(id);
+
+        aanvraag.onsuccess = () => {
+
+            const onderdeel = aanvraag.result;
+
+            if (!onderdeel) {
+                return;
+            }
+
+            onderdeel.verwijderd = false;
+
+            delete onderdeel.verwijderdOp;
+
+            opslag.put(onderdeel);
+
+        };
+
+        aanvraag.onerror = () => {
+            reject(aanvraag.error);
+        };
+
+        transactie.oncomplete = () => resolve();
+
+        transactie.onerror = () => reject(transactie.error);
+
+        transactie.onabort = () => reject(transactie.error);
+
+    });
+
+}
+
+
+// ONDERDEEL DEFINITIEF VERWIJDEREN
+
+function onderdeelDefinitiefVerwijderen(id) {
+
+    return new Promise((resolve, reject) => {
+
+        const transactie = database.transaction(
+            "onderdelen",
+            "readwrite"
+        );
+
+        const opslag = transactie.objectStore("onderdelen");
+
+        opslag.delete(id);
+
+        transactie.oncomplete = () => resolve();
+
+        transactie.onerror = () => reject(transactie.error);
+
+        transactie.onabort = () => reject(transactie.error);
 
     });
 
@@ -497,7 +722,27 @@ function onderdeelVerwijderen(id) {
 
         const opslag = transactie.objectStore("onderdelen");
 
-        opslag.delete(id);
+        const aanvraag = opslag.get(id);
+
+        aanvraag.onsuccess = () => {
+
+            const onderdeel = aanvraag.result;
+
+            if (!onderdeel) {
+                resolve();
+                return;
+            }
+
+            onderdeel.verwijderd = true;
+            onderdeel.verwijderdOp = Date.now();
+
+            opslag.put(onderdeel);
+
+        };
+
+        aanvraag.onerror = () => {
+            reject(aanvraag.error);
+        };
 
         transactie.oncomplete = () => resolve();
 
@@ -813,8 +1058,12 @@ async function moodboardWeergeven() {
     try {
 
         const onderdelen = await onderdelenOphalen(
-            actieveCategorie
-        );
+    actieveCategorie
+);
+
+const actieveOnderdelen = onderdelen.filter(
+    onderdeel => onderdeel.verwijderd !== true
+);
 
         onderdelen.sort(
             (a, b) => a.aangemaakt - b.aangemaakt
@@ -863,17 +1112,17 @@ async function moodboardWeergeven() {
 
         // ONDERDELEN VERDELEN
 
-        const fotos = onderdelen.filter(
-            onderdeel => onderdeel.type === "afbeelding"
-        );
+        const fotos = actieveOnderdelen.filter(
+    onderdeel => onderdeel.type === "afbeelding"
+);
 
-        const notities = onderdelen.filter(
-            onderdeel => onderdeel.type === "notitie"
-        );
+const notities = actieveOnderdelen.filter(
+    onderdeel => onderdeel.type === "notitie"
+);
 
-        const links = onderdelen.filter(
-            onderdeel => onderdeel.type === "link"
-        );
+const links = actieveOnderdelen.filter(
+    onderdeel => onderdeel.type === "link"
+);
 
 
         // FOTO'S WEERGEVEN
@@ -968,6 +1217,33 @@ terugNaarStart.addEventListener("click", () => {
     startpagina.classList.remove("verborgen");
 
     actieveCategorie = null;
+
+});
+
+/* ======================================
+   16. PRULLENBAK OPENEN EN SLUITEN
+   ====================================== */
+
+// PRULLENBAK OPENEN
+
+prullenbakOpenen.addEventListener("click", async () => {
+
+    startpagina.classList.add("verborgen");
+
+    prullenbakPagina.classList.remove("verborgen");
+
+    await prullenbakWeergeven();
+
+});
+
+
+// TERUG NAAR STARTPAGINA VANUIT PRULLENBAK
+
+terugNaarPrullenbak.addEventListener("click", () => {
+
+    prullenbakPagina.classList.add("verborgen");
+
+    startpagina.classList.remove("verborgen");
 
 });
 
