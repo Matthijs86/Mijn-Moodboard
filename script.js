@@ -834,7 +834,7 @@ function werkvlakHoogteBijwerken() {
 /* ======================================
    17. NIEUW ONDERDEEL WEERGEVEN
    ====================================== */
-
+   
 function onderdeelWeergeven(onderdeel, bestemming) {
 
     const kaart = document.createElement("div");
@@ -842,9 +842,32 @@ function onderdeelWeergeven(onderdeel, bestemming) {
     kaart.className = "moodboard-kaart";
 
 
+    // ACTIEKNOPPEN PAS NA AANTIKKEN TONEN
+
+    function actiesTonenNaTik(kaart, acties) {
+
+        acties.hidden = true;
+
+        kaart.addEventListener("click", (event) => {
+
+            if (
+                event.target.closest(
+                    "button, a, input, textarea"
+                )
+            ) {
+                return;
+            }
+
+            acties.hidden = !acties.hidden;
+
+        });
+
+    }
+
+
     // VERWIJDERKNOP MAKEN
 
-    function verwijderKnopMaken() {
+    function verwijderKnopMaken(naVerwijderen = null) {
 
         const knop = document.createElement("button");
 
@@ -852,7 +875,10 @@ function onderdeelWeergeven(onderdeel, bestemming) {
         knop.className = "onderdeel-verwijderen";
         knop.textContent = "×";
         knop.title = "Verwijder dit onderdeel";
-        knop.setAttribute("aria-label", "Verwijder dit onderdeel");
+        knop.setAttribute(
+            "aria-label",
+            "Verwijder dit onderdeel"
+        );
 
         knop.addEventListener("click", async () => {
 
@@ -863,6 +889,11 @@ function onderdeelWeergeven(onderdeel, bestemming) {
             try {
 
                 await onderdeelVerwijderen(onderdeel.id);
+
+                if (naVerwijderen) {
+                    naVerwijderen();
+                }
+
                 await moodboardWeergeven();
 
             } catch (fout) {
@@ -906,152 +937,272 @@ function onderdeelWeergeven(onderdeel, bestemming) {
         fotoKnop.addEventListener("click", () => {
 
             const viewer = document.createElement("div");
+
             viewer.className = "foto-viewer";
+
+            viewer.style.flexDirection = "column";
+            viewer.style.gap = "15px";
+
 
             const sluitKnop = document.createElement("button");
 
             sluitKnop.type = "button";
             sluitKnop.className = "foto-viewer-sluiten";
             sluitKnop.textContent = "×";
-            sluitKnop.setAttribute("aria-label", "Foto sluiten");
+            sluitKnop.setAttribute(
+                "aria-label",
+                "Foto sluiten"
+            );
+
 
             const groteAfbeelding = document.createElement("img");
 
             groteAfbeelding.src = url;
             groteAfbeelding.alt = "Mijn inspiratieafbeelding";
 
+            groteAfbeelding.style.maxHeight = "78vh";
+
+
             function viewerSluiten() {
+
                 viewer.remove();
-                document.removeEventListener("keydown", escapeSluiten);
+
+                document.removeEventListener(
+                    "keydown",
+                    escapeSluiten
+                );
+
             }
 
+
             function escapeSluiten(event) {
+
                 if (event.key === "Escape") {
                     viewerSluiten();
                 }
+
             }
 
-            sluitKnop.addEventListener("click", viewerSluiten);
+
+            sluitKnop.addEventListener(
+                "click",
+                viewerSluiten
+            );
+
 
             viewer.addEventListener("click", (event) => {
+
                 if (event.target === viewer) {
                     viewerSluiten();
                 }
+
             });
+
+
+            // ACTIEKNOPPEN BIJ DE GROTE FOTO
+
+            const acties = document.createElement("div");
+
+            acties.style.display = "flex";
+            acties.style.alignItems = "center";
+            acties.style.justifyContent = "center";
+            acties.style.gap = "15px";
+
+
+            // FAVORIET
+
+            const favorietKnop = document.createElement("button");
+
+            favorietKnop.type = "button";
+
+            favorietKnop.textContent =
+                onderdeel.favoriet ? "❤️" : "🤍";
+
+            favorietKnop.title = "Favoriet maken";
+            favorietKnop.style.fontSize = "28px";
+            favorietKnop.style.padding = "8px 18px";
+            favorietKnop.style.borderRadius = "12px";
+            favorietKnop.style.border = "none";
+            favorietKnop.style.background = "#ffffff";
+
+
+            favorietKnop.addEventListener("click", async () => {
+
+                const oudeFavoriet = onderdeel.favoriet === true;
+
+                onderdeel.favoriet = !oudeFavoriet;
+
+                try {
+
+                    await onderdeelOpslaan(onderdeel);
+
+                    favorietKnop.textContent =
+                        onderdeel.favoriet ? "❤️" : "🤍";
+
+                } catch (fout) {
+
+                    onderdeel.favoriet = oudeFavoriet;
+
+                    console.error(fout);
+
+                    alert("De favoriet kon niet worden opgeslagen.");
+
+                }
+
+            });
+
+
+            acties.appendChild(favorietKnop);
+
+            acties.appendChild(
+                verwijderKnopMaken(viewerSluiten)
+            );
+
 
             viewer.appendChild(sluitKnop);
             viewer.appendChild(groteAfbeelding);
+            viewer.appendChild(acties);
 
             document.body.appendChild(viewer);
 
-            document.addEventListener("keydown", escapeSluiten);
+            document.addEventListener(
+                "keydown",
+                escapeSluiten
+            );
 
         });
 
 
         kaart.appendChild(fotoKnop);
-        kaart.appendChild(verwijderKnopMaken());
 
     }
 
 
-   
-// NOTITIE
+    // NOTITIE
 
-if (onderdeel.type === "notitie") {
+    if (onderdeel.type === "notitie") {
 
-    kaart.classList.add("notitie-kaart");
+        kaart.classList.add("notitie-kaart");
 
-    // Regel voor tekst en knoppen
-    const regel = document.createElement("div");
-    regel.className = "notitie-regel";
 
-    const tekst = document.createElement("p");
+        const regel = document.createElement("div");
 
-    tekst.className = "notitie-tekst";
-    tekst.textContent = onderdeel.tekst;
+        regel.className = "notitie-regel";
 
-    // KNOPPEN
-    const knoppen = document.createElement("div");
-    knoppen.className = "notitie-acties";
 
-    const bewerkenKnop = document.createElement("button");
+        const tekst = document.createElement("p");
 
-    bewerkenKnop.type = "button";
-    bewerkenKnop.textContent = "✏️";
-    bewerkenKnop.title = "Notitie bewerken";
+        tekst.className = "notitie-tekst";
+        tekst.textContent = onderdeel.tekst;
 
-    bewerkenKnop.addEventListener("click", () => {
 
-        const invoer = document.createElement("textarea");
+        // ACTIEKNOPPEN
 
-        invoer.value = onderdeel.tekst;
-        invoer.className = "onderdeel-invoer";
+        const knoppen = document.createElement("div");
 
-        const opslaanKnop = document.createElement("button");
+        knoppen.className = "notitie-acties";
 
-        opslaanKnop.type = "button";
-        opslaanKnop.textContent = "💾 Opslaan";
 
-        const annulerenKnop = document.createElement("button");
+        // BEWERKEN
 
-        annulerenKnop.type = "button";
-        annulerenKnop.textContent = "Annuleren";
+        const bewerkenKnop = document.createElement("button");
 
-        const bewerkKnoppen = document.createElement("div");
-        bewerkKnoppen.className = "kaart-knoppen";
+        bewerkenKnop.type = "button";
+        bewerkenKnop.textContent = "✏️";
+        bewerkenKnop.title = "Notitie bewerken";
 
-        bewerkKnoppen.appendChild(opslaanKnop);
-        bewerkKnoppen.appendChild(annulerenKnop);
 
-        kaart.innerHTML = "";
-        kaart.appendChild(invoer);
-        kaart.appendChild(bewerkKnoppen);
-        kaart.appendChild(verwijderKnopMaken());
+        bewerkenKnop.addEventListener("click", () => {
 
-        opslaanKnop.addEventListener("click", async () => {
+            const invoer = document.createElement("textarea");
 
-            const nieuweTekst = invoer.value.trim();
+            invoer.value = onderdeel.tekst;
+            invoer.className = "onderdeel-invoer";
 
-            if (!nieuweTekst) {
-                alert("Een notitie mag niet leeg zijn.");
-                return;
-            }
 
-            onderdeel.tekst = nieuweTekst;
+            const opslaanKnop = document.createElement("button");
 
-            try {
+            opslaanKnop.type = "button";
+            opslaanKnop.textContent = "💾 Opslaan";
 
-                await onderdeelOpslaan(onderdeel);
-                await moodboardWeergeven();
 
-            } catch (fout) {
+            const annulerenKnop = document.createElement("button");
 
-                console.error(fout);
-                alert("De notitie kon niet worden opgeslagen.");
+            annulerenKnop.type = "button";
+            annulerenKnop.textContent = "Annuleren";
 
-            }
+
+            const bewerkKnoppen = document.createElement("div");
+
+            bewerkKnoppen.className = "kaart-knoppen";
+
+            bewerkKnoppen.appendChild(opslaanKnop);
+            bewerkKnoppen.appendChild(annulerenKnop);
+
+
+            kaart.innerHTML = "";
+
+            kaart.appendChild(invoer);
+            kaart.appendChild(bewerkKnoppen);
+            kaart.appendChild(verwijderKnopMaken());
+
+
+            opslaanKnop.addEventListener("click", async () => {
+
+                const nieuweTekst = invoer.value.trim();
+
+                if (!nieuweTekst) {
+
+                    alert("Een notitie mag niet leeg zijn.");
+
+                    return;
+
+                }
+
+                onderdeel.tekst = nieuweTekst;
+
+                try {
+
+                    await onderdeelOpslaan(onderdeel);
+
+                    await moodboardWeergeven();
+
+                } catch (fout) {
+
+                    console.error(fout);
+
+                    alert("De notitie kon niet worden opgeslagen.");
+
+                }
+
+            });
+
+
+            annulerenKnop.addEventListener("click", () => {
+
+                moodboardWeergeven();
+
+            });
+
+
+            invoer.focus();
 
         });
 
-        annulerenKnop.addEventListener("click", () => {
-            moodboardWeergeven();
-        });
 
-        invoer.focus();
+        knoppen.appendChild(bewerkenKnop);
+        knoppen.appendChild(verwijderKnopMaken());
 
-    });
 
-    knoppen.appendChild(bewerkenKnop);
-    knoppen.appendChild(verwijderKnopMaken());
+        regel.appendChild(tekst);
+        regel.appendChild(knoppen);
 
-    regel.appendChild(tekst);
-    regel.appendChild(knoppen);
+        kaart.appendChild(regel);
 
-    kaart.appendChild(regel);
 
-}
+        actiesTonenNaTik(kaart, knoppen);
 
+    }
 
 
     // WEBLINK
@@ -1060,10 +1211,14 @@ if (onderdeel.type === "notitie") {
 
         kaart.classList.add("link-kaart");
 
+
         const titel = document.createElement("p");
 
         titel.className = "link-titel";
-        titel.textContent = onderdeel.titel || "🔗 Interessante website";
+
+        titel.textContent =
+            onderdeel.titel || "🔗 Interessante website";
+
 
         const link = document.createElement("a");
 
@@ -1072,20 +1227,26 @@ if (onderdeel.type === "notitie") {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
 
+
         kaart.appendChild(titel);
         kaart.appendChild(link);
 
 
-        // KNOPPEN
+        // ACTIEKNOPPEN
 
         const knoppen = document.createElement("div");
+
         knoppen.className = "kaart-knoppen";
+
+
+        // BEWERKEN
 
         const bewerkenKnop = document.createElement("button");
 
         bewerkenKnop.type = "button";
         bewerkenKnop.textContent = "✏️";
         bewerkenKnop.title = "Weblink bewerken";
+
 
         bewerkenKnop.addEventListener("click", () => {
 
@@ -1096,6 +1257,7 @@ if (onderdeel.type === "notitie") {
             titelInvoer.placeholder = "Titel van de website";
             titelInvoer.className = "onderdeel-invoer";
 
+
             const linkInvoer = document.createElement("input");
 
             linkInvoer.type = "url";
@@ -1103,21 +1265,26 @@ if (onderdeel.type === "notitie") {
             linkInvoer.placeholder = "https://...";
             linkInvoer.className = "onderdeel-invoer";
 
+
             const opslaanKnop = document.createElement("button");
 
             opslaanKnop.type = "button";
             opslaanKnop.textContent = "💾 Opslaan";
+
 
             const annulerenKnop = document.createElement("button");
 
             annulerenKnop.type = "button";
             annulerenKnop.textContent = "Annuleren";
 
+
             const bewerkKnoppen = document.createElement("div");
+
             bewerkKnoppen.className = "kaart-knoppen";
 
             bewerkKnoppen.appendChild(opslaanKnop);
             bewerkKnoppen.appendChild(annulerenKnop);
+
 
             kaart.innerHTML = "";
 
@@ -1130,9 +1297,11 @@ if (onderdeel.type === "notitie") {
             opslaanKnop.addEventListener("click", async () => {
 
                 const nieuweTitel = titelInvoer.value.trim();
+
                 const nieuweUrl = linkInvoer.value.trim();
 
                 let veiligeUrl;
+
 
                 try {
 
@@ -1141,9 +1310,11 @@ if (onderdeel.type === "notitie") {
                 } catch (fout) {
 
                     alert("Vul een geldige weblink in.");
+
                     return;
 
                 }
+
 
                 if (
                     veiligeUrl.protocol !== "https:" &&
@@ -1151,46 +1322,62 @@ if (onderdeel.type === "notitie") {
                 ) {
 
                     alert("Gebruik een gewone website-link.");
+
                     return;
 
                 }
+
 
                 if (!nieuweTitel) {
 
                     alert("Vul een titel in.");
+
                     return;
 
                 }
 
+
                 onderdeel.titel = nieuweTitel;
+
                 onderdeel.url = veiligeUrl.href;
+
 
                 try {
 
                     await onderdeelOpslaan(onderdeel);
+
                     await moodboardWeergeven();
 
                 } catch (fout) {
 
                     console.error(fout);
+
                     alert("De weblink kon niet worden opgeslagen.");
 
                 }
 
             });
 
+
             annulerenKnop.addEventListener("click", () => {
+
                 moodboardWeergeven();
+
             });
+
 
             titelInvoer.focus();
 
         });
 
+
         knoppen.appendChild(bewerkenKnop);
+        knoppen.appendChild(verwijderKnopMaken());
 
         kaart.appendChild(knoppen);
-        kaart.appendChild(verwijderKnopMaken());
+
+
+        actiesTonenNaTik(kaart, knoppen);
 
     }
 
