@@ -696,8 +696,15 @@ const backupBestand = document.getElementById(
     "backupBestand"
 );
 
+console.log("Back-up uploadknop:", backupUploadKnop);
+console.log("Back-up bestandsveld:", backupBestand);
+
 backupUploadKnop.addEventListener("click", () => {
+
+    console.log("Uploadknop aangeklikt");
+
     backupBestand.click();
+
 });
 
 // GEKOZEN BACK-UP VERWERKEN
