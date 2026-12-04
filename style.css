@@ -1187,3 +1187,165 @@ textarea:focus-visible {
 .notitie-acties[hidden] {
     display: none !important;
 }
+/* ==========================================
+   HOOFDSCHERM - NIEUWE KNOPPEN
+   ========================================== */
+
+/* NIEUWE CATEGORIE EN PRULLENBAK */
+
+.knop-categorie-toevoegen,
+#prullenbakOpenen {
+    width: 100%;
+    min-height: 58px;
+
+    margin-top: 12px;
+    padding: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #dceffa;
+
+    border: 2px dashed #174a70;
+    border-radius: 17px;
+
+    color: #8062ca;
+
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    box-shadow: var(--schaduw);
+}
+
+/* BACK-UP KNOPPEN NAAST ELKAAR */
+
+.backup-gedeelte {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.backup-gedeelte button {
+    width: 100%;
+    min-width: 0;
+    min-height: 58px;
+
+    padding: 10px 6px;
+
+    border-radius: 15px;
+
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+
+    box-shadow: var(--schaduw);
+}
+
+/* BACK-UP DOWNLOADEN - LICHTBLAUW */
+
+#backupDownloaden {
+    background: #dceffa;
+    border: 2px solid #358fbe;
+    color: #8062ca;
+}
+
+/* BACK-UP TERUGZETTEN - PAARS */
+
+#backupUploaden {
+    background: #a48ae8;
+    border: 2px solid #8062ca;
+    color: #ffffff;
+}
+
+/* ACTIEVE KNOPPEN */
+
+.knop-categorie-toevoegen:active,
+#prullenbakOpenen:active,
+.backup-gedeelte button:active {
+    transform: scale(0.97);
+}
+
+
+/* ==========================================
+   PRULLENBAK - KAARTEN EN KNOPPEN
+   ========================================== */
+
+.prullenbak-werkvlak {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.prullenbak-onderdeel {
+    width: 100%;
+    padding: 14px;
+
+    background: #dceffa;
+    border: 2px solid #174a70;
+    border-radius: 16px;
+
+    box-shadow: var(--schaduw);
+}
+
+.prullenbak-onderdeel h3 {
+    margin: 0 0 10px;
+
+    color: #8062ca;
+    font-size: 16px;
+}
+
+.prullenbak-onderdeel p {
+    color: #8062ca;
+    overflow-wrap: anywhere;
+}
+
+/* PRULLENBAK ACTIEKNOPPEN */
+
+.prullenbak-knoppen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 12px;
+}
+
+.prullenbak-knoppen button {
+    flex: 1 1 140px;
+
+    min-height: 46px;
+    padding: 9px;
+
+    border-radius: 11px;
+
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+
+    box-shadow: var(--schaduw);
+}
+
+/* TERUGZETTEN - LICHTBLAUW */
+
+.prullenbak-knoppen button:first-child {
+    background: #dceffa;
+    border: 2px solid #358fbe;
+    color: #8062ca;
+}
+
+/* DEFINITIEF VERWIJDEREN - PAARS */
+
+.prullenbak-knoppen button:last-child {
+    background: #a48ae8;
+    border: 2px solid #8062ca;
+    color: #ffffff;
+}
+
+/* ACTIEVE PRULLENBAKKNOPPEN */
+
+.prullenbak-knoppen button:active {
+    transform: scale(0.97);
+}
