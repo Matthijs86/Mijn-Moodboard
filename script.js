@@ -834,35 +834,34 @@ function werkvlakHoogteBijwerken() {
 /* ======================================
    17. NIEUW ONDERDEEL WEERGEVEN
    ====================================== */
-   
+
 function onderdeelWeergeven(onderdeel, bestemming) {
 
     const kaart = document.createElement("div");
 
     kaart.className = "moodboard-kaart";
 
+// ACTIEKNOPPEN PAS NA AANTIKKEN TONEN
 
-    // ACTIEKNOPPEN PAS NA AANTIKKEN TONEN
+function actiesTonenNaTik(kaart, acties) {
 
-    function actiesTonenNaTik(kaart, acties) {
+    acties.hidden = true;
 
-        acties.hidden = true;
+    kaart.addEventListener("click", (event) => {
 
-        kaart.addEventListener("click", (event) => {
+        if (
+            event.target.closest(
+                "button, a, input, textarea"
+            )
+        ) {
+            return;
+        }
 
-            if (
-                event.target.closest(
-                    "button, a, input, textarea"
-                )
-            ) {
-                return;
-            }
+        acties.hidden = false;
 
-            acties.hidden = !acties.hidden;
+    });
 
-        });
-
-    }
+}
 
 
     // VERWIJDERKNOP MAKEN
