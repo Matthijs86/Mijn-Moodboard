@@ -842,7 +842,9 @@ button:focus-visible {
 
     cursor: pointer;
 }
-
+ .kaart-knoppen[hidden] {
+    display: none !important;
+}
 /* Verwijderknop bij foto's */
 
 .foto-thumbnail + .onderdeel-verwijderen {
@@ -1185,4 +1187,3 @@ textarea:focus-visible {
 .notitie-acties[hidden] {
     display: none !important;
 }
-
