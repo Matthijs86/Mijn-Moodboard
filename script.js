@@ -208,6 +208,121 @@ function onderdelenOphalen(categorie) {
 
 }
 
+// ALLE ONDERDELEN OPHALEN VOOR DE BACK-UP
+
+function alleOnderdelenOphalen() {
+
+    return new Promise((resolve, reject) => {
+
+        const transactie = database.transaction(
+            "onderdelen",
+            "readonly"
+        );
+
+        const opslag = transactie.objectStore("onderdelen");
+
+        const aanvraag = opslag.getAll();
+
+        aanvraag.onsuccess = () => {
+            resolve(aanvraag.result);
+        };
+
+        aanvraag.onerror = () => {
+            reject(aanvraag.error);
+        };
+
+    });
+
+}
+
+// BESTAND OMZETTEN NAAR DATA-URL
+
+function bestandNaarDataUrl(bestand) {
+
+    return new Promise((resolve, reject) => {
+
+        const lezer = new FileReader();
+
+        lezer.onload = () => {
+            resolve(lezer.result);
+        };
+
+        lezer.onerror = () => {
+            reject(lezer.error);
+        };
+
+        lezer.readAsDataURL(bestand);
+
+    });
+
+}
+
+// BACK-UP DOWNLOADEN
+
+async function backupDownloaden() {
+
+    try {
+
+        const onderdelen = await alleOnderdelenOphalen();
+
+        const onderdelenVoorBackup = [];
+
+        for (const onderdeel of onderdelen) {
+
+            const kopie = { ...onderdeel };
+
+            if (onderdeel.bestand instanceof Blob) {
+
+                kopie.bestand = await bestandNaarDataUrl(
+                    onderdeel.bestand
+                );
+
+            }
+
+            onderdelenVoorBackup.push(kopie);
+
+        }
+
+        const backup = {
+            versie: 1,
+            aangemaakt: new Date().toISOString(),
+            categorieen: categorieen,
+            onderdelen: onderdelenVoorBackup
+        };
+
+        const json = JSON.stringify(backup, null, 2);
+
+        const bestand = new Blob(
+            [json],
+            { type: "application/json" }
+        );
+
+        const url = URL.createObjectURL(bestand);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "mijn-moodboard-backup.json";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+        alert("Je back-up is succesvol gedownload! ❤️");
+
+    } catch (fout) {
+
+        console.error(fout);
+
+        alert("Het downloaden van de back-up is niet gelukt.");
+
+    }
+
+}
 
 /* ======================================
    6. GEGEVENS VERWIJDEREN
@@ -405,6 +520,13 @@ categorieToevoegen.addEventListener("click", () => {
 
 });
 
+// BACK-UP DOWNLOADKNOP
+
+const backupDownloadKnop = document.getElementById(
+    "backupDownloaden"
+);
+
+backupDownloadKnop.addEventListener("click", backupDownloaden);
 
 /* ======================================
    12. OUDE AFBEELDING-URLS OPRUIMEN
