@@ -1182,4 +1182,7 @@ textarea:focus-visible {
         padding: 11px;
     }
 }
+.notitie-acties[hidden] {
+    display: none !important;
+}
 
