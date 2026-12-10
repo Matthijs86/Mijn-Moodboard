@@ -87,8 +87,9 @@ button:focus-visible {
         calc(20px + env(safe-area-inset-bottom, 0px));
 }
 
+
 /* ==========================================
-   MIJN MOODBOARD - SPECTACULAIRE NEON HEADER
+   MIJN MOODBOARD - GROEN/BLAUWE NEON HEADER
    ========================================== */
 
 .app-header {
@@ -101,31 +102,28 @@ button:focus-visible {
     padding: 42px 18px 36px;
     margin: 12px 0 28px;
 
-    border: 4px solid transparent;
+    border: 3px solid transparent;
     border-radius: 25px;
 
     background:
-        linear-gradient(135deg, #100e2d, #241044, #101c3c) padding-box,
+        linear-gradient(135deg, #164b3d, #1b594b, #183e49) padding-box,
         linear-gradient(
             120deg,
-            #00eaff,
-            #a000ff,
-            #ff00bd,
-            #ff4bd8,
-            #00eaff
+            #62eac0,
+            #45c9dc,
+            #8af5d0,
+            #45c9dc
         ) border-box;
 
     box-shadow:
-        0 0 8px #00eaff,
-        0 0 18px #00eaff,
-        0 0 30px #a000ff,
-        0 0 50px rgba(255, 0, 189, 0.8),
-        inset 0 0 25px rgba(164, 138, 232, 0.35);
+        0 0 8px rgba(98, 234, 192, 0.45),
+        0 0 18px rgba(69, 201, 220, 0.3),
+        inset 0 0 25px rgba(98, 234, 192, 0.12);
 
-    animation: neonPulse 2.5s ease-in-out infinite alternate;
+    animation: neonPulse 5s ease-in-out infinite alternate;
 }
 
-/* KLEURRIJKE LICHTGLOED */
+/* SUBTIELE DRAAIENDE LICHTGLOED */
 .app-header::before {
     content: "";
     position: absolute;
@@ -136,18 +134,18 @@ button:focus-visible {
     background: conic-gradient(
         from 0deg,
         transparent 0deg,
-        rgba(0, 234, 255, 0.25) 60deg,
-        transparent 110deg,
-        rgba(255, 0, 189, 0.3) 190deg,
-        transparent 250deg,
-        rgba(164, 138, 232, 0.3) 310deg,
+        rgba(98, 234, 192, 0.12) 60deg,
+        transparent 120deg,
+        rgba(69, 201, 220, 0.14) 210deg,
+        transparent 280deg,
+        rgba(98, 234, 192, 0.10) 330deg,
         transparent 360deg
     );
 
-    animation: neonDraai 12s linear infinite;
+    animation: neonDraai 35s linear infinite;
 }
 
-/* GLITTER EN FONKELENDE STERRETJES */
+/* RUSTIGE FONKELENDE STERRETJES */
 .app-header::after {
     content: "✦     ✧       ✨       ✧     ✦";
     position: absolute;
@@ -155,21 +153,21 @@ button:focus-visible {
     z-index: 1;
     pointer-events: none;
 
-    color: #ffffff;
-    font-size: 19px;
+    color: #d8fff1;
+    font-size: 17px;
     letter-spacing: 8px;
 
     text-shadow:
-        0 0 5px #ffffff,
-        0 0 12px #00eaff,
-        0 0 20px #ff00bd;
+        0 0 5px #baffeb,
+        0 0 12px #62eac0,
+        0 0 18px #45c9dc;
 
-    opacity: 0.85;
+    opacity: 0.55;
 
-    animation: glitterBlink 1.8s ease-in-out infinite alternate;
+    animation: glitterBlink 4.5s ease-in-out infinite alternate;
 }
 
-/* TITEL - NEONLETTERS */
+/* TITEL - MINTGROEN NEON */
 .app-header h1 {
     position: relative;
     z-index: 2;
@@ -180,60 +178,54 @@ button:focus-visible {
     font-weight: 900;
     letter-spacing: 1.5px;
 
-    color: #ffffff;
+    color: #baffdf;
 
     text-shadow:
         0 0 3px #ffffff,
-        0 0 8px #ffffff,
-        0 0 15px #00eaff,
-        0 0 25px #00c8ff,
-        0 0 40px #a000ff,
-        0 0 60px #ff00bd,
-        0 0 85px #ff00bd;
+        0 0 8px #a4ffda,
+        0 0 16px #62eac0,
+        0 0 28px #35dcae,
+        0 0 42px #35dcae;
 }
 
-/* SUBTITEL - ROZE EN PAARS NEON */
+/* SUBTITEL - LICHTBLAUW NEON */
 .app-header p {
     position: relative;
     z-index: 2;
 
     margin: 18px 0 0;
 
-    color: #ffeaff;
+    color: #a9f3ff;
 
     font-size: 17px;
     font-weight: 800;
     letter-spacing: 1px;
 
     text-shadow:
-        0 0 5px #ffffff,
-        0 0 12px #ff75e5,
-        0 0 22px #ff00bd,
-        0 0 35px #a000ff;
+        0 0 4px #ffffff,
+        0 0 10px #8ceeff,
+        0 0 20px #45c9dc,
+        0 0 30px #35aabd;
 }
 
-/* PULSERENDE NEONRAND */
+/* ZACHT PULSERENDE NEONRAND */
 @keyframes neonPulse {
     from {
         box-shadow:
-            0 0 8px #00eaff,
-            0 0 18px #00eaff,
-            0 0 30px #a000ff,
-            0 0 45px rgba(255, 0, 189, 0.6),
-            inset 0 0 20px rgba(164, 138, 232, 0.3);
+            0 0 6px rgba(98, 234, 192, 0.35),
+            0 0 14px rgba(69, 201, 220, 0.2),
+            inset 0 0 18px rgba(98, 234, 192, 0.08);
     }
 
     to {
         box-shadow:
-            0 0 14px #ffffff,
-            0 0 28px #00eaff,
-            0 0 45px #a000ff,
-            0 0 65px #ff00bd,
-            inset 0 0 35px rgba(255, 0, 189, 0.35);
+            0 0 10px rgba(98, 234, 192, 0.55),
+            0 0 22px rgba(69, 201, 220, 0.35),
+            inset 0 0 25px rgba(98, 234, 192, 0.15);
     }
 }
 
-/* DRAAIENDE LICHTGLOED */
+/* LANGZAAM DRAAIENDE LICHTGLOED */
 @keyframes neonDraai {
     from {
         transform: rotate(0deg);
@@ -244,16 +236,16 @@ button:focus-visible {
     }
 }
 
-/* FONKELENDE STERRETJES */
+/* HEEL RUSTIG FONKELEN */
 @keyframes glitterBlink {
     from {
         opacity: 0.35;
-        transform: scale(0.95);
+        transform: scale(0.98);
     }
 
     to {
-        opacity: 1;
-        transform: scale(1.05);
+        opacity: 0.65;
+        transform: scale(1);
     }
 }
 
