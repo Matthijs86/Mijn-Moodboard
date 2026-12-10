@@ -1116,17 +1116,11 @@ body {
 /* TEKST EN KOPJES */
 
 .app-header h1,
-.pagina-titel h2,
 .moodboard-header h2,
 .moodboard-sectie h3 {
     color: #183f60;
 }
 
-.app-header p,
-.pagina-titel p,
-.app-footer {
-    color: #183f60;
-}
 
 /* CATEGORIEËN */
 
