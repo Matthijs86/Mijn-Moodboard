@@ -198,17 +198,17 @@ button:focus-visible {
 
     margin: 18px 0 0;
 
-    color: #a9f3ff;
+    color: #b8f5d5;
 
     font-size: 17px;
     font-weight: 800;
     letter-spacing: 1px;
 
-    text-shadow:
-        0 0 4px #ffffff,
-        0 0 10px #8ceeff,
-        0 0 20px #45c9dc,
-        0 0 30px #35aabd;
+  text-shadow:
+        0 0 4px #245b85,
+        0 0 10px #358fbe,
+        0 0 20px #245b85,
+        0 0 30px #183f60;   
 }
 
 /* ZACHT PULSERENDE NEONRAND */
