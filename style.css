@@ -1,4 +1,5 @@
 
+
 /* ======================================
    MIJN MOODBOARD - BASIS VORMGEVING
    ====================================== */
@@ -11,8 +12,8 @@
     --blauw: #69bce5;
     --blauw-donker: #358fbe;
 
-    --paars: #a48ae8;
-    --paars-donker: #8062ca;
+    --paars: #245b85;
+    --paars-donker: #183f60;
 
     --tekst: #263d50;
     --tekst-licht: #718696;
@@ -22,6 +23,7 @@
     --schaduw:
         0 5px 16px rgba(80, 135, 170, 0.10);
 }
+
 
 
 /* ======================================
@@ -86,6 +88,7 @@ button:focus-visible {
         16px
         calc(20px + env(safe-area-inset-bottom, 0px));
 }
+
 
 
 /* ==========================================
@@ -249,6 +252,7 @@ button:focus-visible {
     }
 }
 
+
 /* ======================================
    PAGINA TITELS
    ====================================== */
@@ -327,7 +331,7 @@ button:focus-visible {
     border-color: var(--paars);
 
     box-shadow:
-        0 4px 14px rgba(164, 138, 232, 0.20);
+      0 4px 14px rgba(36, 91, 133, 0.25); 
 }
 
 .categorie-icoon {
@@ -862,7 +866,7 @@ button:focus-visible {
 .notitie-tekst {
     margin: 0;
 
-    color: #8062ca;
+    color: #183f60;
     font-family: "Trebuchet MS", sans-serif;
     font-size: 15px;
     font-weight: 600;
@@ -878,16 +882,17 @@ button:focus-visible {
 .link-kaart {
     padding: 14px;
 
-    background: #f1edfc;
-    border: 2px solid #b9a5eb;
+    background: #e2f0fa;
+    border: 2px solid #6b9fc5;
 
-    box-shadow: 0 3px 10px rgba(128, 98, 202, 0.10);
+    box-shadow: 0 3px 10px rgba(36, 91, 133, 0.15);
 }
+
 
 .link-titel {
     margin: 0 0 8px 0;
 
-    color: #8062ca;
+    color: #183f60;
     font-size: 16px;
     font-weight: bold;
 
@@ -1055,7 +1060,7 @@ textarea.onderdeel-invoer {
 }
 
 /* ==========================================
-   NIEUW THEMA - DONKERGROEN, LICHTBLAUW EN PAARS
+  /* NIEUW THEMA - DONKERGROEN, LICHTBLAUW EN DONKERBLAUW */
    ========================================== */
 
 :root {
@@ -1066,11 +1071,11 @@ textarea.onderdeel-invoer {
     --blauw: #69bce5;
     --blauw-donker: #174a70;
 
-    --paars: #a48ae8;
-    --paars-donker: #8062ca;
+    --paars: #245b85;
+    --paars-donker: #183f60;
 
-    --tekst: #8062ca;
-    --tekst-licht: #8062ca;
+    --tekst: #183f60;
+    --tekst-licht: #183f60;
 
     --rand: #174a70;
 
@@ -1087,7 +1092,7 @@ body {
 }
 
 body {
-    color: #8062ca;
+    color: #183f60;
     background:
         linear-gradient(
             145deg,
@@ -1118,19 +1123,19 @@ body {
 .pagina-titel h2,
 .moodboard-header h2,
 .moodboard-sectie h3 {
-    color: #8062ca;
+    color: #183f60;
 }
 
 .app-header p,
 .pagina-titel p,
 .app-footer {
-    color: #8062ca;
+    color: #183f60;
 }
 
 /* CATEGORIEËN */
 
 .categorie-kaart {
-    color: #8062ca;
+    color: #183f60;
     transition:
         transform 0.15s ease,
         box-shadow 0.15s ease,
@@ -1148,7 +1153,7 @@ body {
 .knop-categorie-toevoegen {
     background: #dceffa;
     border: 2px dashed #174a70;
-    color: #8062ca;
+    color: #183f60;
     box-shadow: var(--schaduw);
 }
 
@@ -1157,7 +1162,7 @@ body {
 .knop-terug {
     background: #dceffa;
     border: 2px solid #174a70;
-    color: #8062ca;
+    color: #183f60;
     box-shadow: var(--schaduw);
 }
 
@@ -1166,7 +1171,7 @@ body {
 .moodboard-werkbalk button {
     background: #dceffa;
     border: 2px solid #174a70;
-    color: #8062ca;
+    color: #183f60;
     box-shadow: var(--schaduw);
 }
 
@@ -1192,7 +1197,7 @@ body {
 }
 
 .moodboard-sectie h3 {
-    color: #8062ca;
+    color: #183f60;
 }
 
 /* FOTO'S */
@@ -1210,7 +1215,7 @@ body {
 }
 
 .notitie-tekst {
-    color: #8062ca;
+    color: #183f60;
 }
 
 /* WEBLINKS */
@@ -1222,7 +1227,7 @@ body {
 }
 
 .link-titel {
-    color: #8062ca;
+    color: #183f60;
 }
 
 .link-kaart a {
@@ -1234,7 +1239,7 @@ body {
 .kaart-knoppen button {
     background: #dceffa;
     border: 1px solid #174a70;
-    color: #8062ca;
+    color: #183f60;
     box-shadow: 0 0 6px rgba(70, 160, 220, 0.16);
 }
 
@@ -1249,7 +1254,7 @@ body {
 .onderdeel-invoer {
     background: #f5faff;
     border: 2px solid #174a70;
-    color: #8062ca;
+    color: #183f60;
     box-shadow: 0 0 7px rgba(70, 160, 220, 0.18);
 }
 
@@ -1268,7 +1273,7 @@ body {
 }
 
 .bijsnijden-paneel h2 {
-    color: #8062ca;
+    color: #183f60;
 }
 
 .bijsnijden-knoppen button {
@@ -1284,7 +1289,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-    outline: 3px solid #a48ae8;
+    outline: 3px solid #245b85;
     outline-offset: 3px;
 }
 
@@ -1329,7 +1334,7 @@ textarea:focus-visible {
     border: 2px dashed #174a70;
     border-radius: 17px;
 
-    color: #8062ca;
+    color: #183f60;
 
     font-family: "Trebuchet MS", sans-serif;
     font-size: 15px;
@@ -1369,14 +1374,14 @@ textarea:focus-visible {
 #backupDownloaden {
     background: #dceffa;
     border: 2px solid #358fbe;
-    color: #8062ca;
+    color: #183f60;
 }
 
 /* BACK-UP TERUGZETTEN - PAARS */
 
 #backupUploaden {
-    background: #a48ae8;
-    border: 2px solid #8062ca;
+    background: #245b85;
+    border: 2px solid #183f60;
     color: #ffffff;
 }
 
@@ -1413,12 +1418,12 @@ textarea:focus-visible {
 .prullenbak-onderdeel h3 {
     margin: 0 0 10px;
 
-    color: #8062ca;
+    color: #183f60;
     font-size: 16px;
 }
 
 .prullenbak-onderdeel p {
-    color: #8062ca;
+    color: #183f60;
     overflow-wrap: anywhere;
 }
 
@@ -1452,14 +1457,14 @@ textarea:focus-visible {
 .prullenbak-knoppen button:first-child {
     background: #dceffa;
     border: 2px solid #358fbe;
-    color: #8062ca;
+    color: #183f60;
 }
 
 /* DEFINITIEF VERWIJDEREN - PAARS */
 
 .prullenbak-knoppen button:last-child {
-    background: #a48ae8;
-    border: 2px solid #8062ca;
+    background: #245b85;
+    border: 2px solid #183f60;
     color: #ffffff;
 }
 
