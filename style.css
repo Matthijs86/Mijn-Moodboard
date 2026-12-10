@@ -263,17 +263,13 @@ button:focus-visible {
 
 .pagina-titel h2 {
     margin: 0 0 7px;
-
-    color: var(--paars-donker);
-
+    color: #a8e6c1;
     font-size: 22px;
 }
 
 .pagina-titel p {
     margin: 0;
-
-    color: var(--tekst-licht);
-
+    color: #c5e5f5;
     font-size: 14px;
 }
 
@@ -536,7 +532,7 @@ button:focus-visible {
 
     text-align: center;
 
-    color: var(--tekst-licht);
+    color: #c5e5f5;
 
     font-size: 12px;
 }
